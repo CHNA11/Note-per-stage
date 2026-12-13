@@ -1,0 +1,114 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+
+\title{Note di primi 50 ore}
+\author{Renhao Chen}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Disuguaglianze usate}
+\subsection{Disuguaglianza triangolare}
+Data un prodotto scalare con la norma indotta, sviluppando $|x+y|$ in espressione di prodotto scalare e sfruttando linearità si ha:
+\[
+    \|x+y\|^2 = \|x\|^2 + 2\operatorname{Re}(\langle x,y \rangle) + \|y\|^2
+\]
+
+maggiorando la parte di doppio prodotto con $2|x||y|$, che è maggiore o uguale di zero, si ottiene la disuguaglianza triangolare:
+\[  
+    \|x+y\| \le \|x\| + \|y\|
+\]
+
+Diamo pure versione del triangolare inversa che sono equivalenti:
+\[
+    |\|x\|-\|y\|| \le \|x-y\|
+\]
+
+Osservazione:
+Se siamo in $L^p$, sostituendo con $f$ e $g$ al posto di $x$ e $y$, sotto oopurtune ipotesi, abbiamo disuguaglianza di Minkowski:
+\[
+    \|f + g \|_p \le \|f\|_p + \|g\|_p
+\]
+se $x$ e $y$ sono ortogonali, ovvero $\langle x,y \rangle=0$, allora otteniamo identità di Pitagora:
+\[
+    \|x+y\|^2 = \|x\|^2 + \|y\|^2
+\]
+
+\subsection{Disuguaglianza di Young con parametro $\epsilon$}
+Dall' esercizio E1 abbiamo ottenuto disuguaglianza di Young con parametro sia per caso $p=q=2$ sia in caso generale,
+in seguito scriviamo solo versione generale:
+Siano $p,q>1$ esponenti coniugati e siano $a,b\ge0, \epsilon >0$, allora
+\[ 
+     ab \le \epsilon a^p + Cb^q 
+\]
+
+Con $C \ge \frac{p-1}{p^q \epsilon^{q-1}}$ artibrario.
+
+\subsection{Disuguaglianza di H\"{o}lder}
+Dall' esercizio abbiamo ricavato disuguaglianza di H\"{o}lder che presenta pure su [HP] come theorem 1.9 a pagina 4:
+\[ 
+     \|fg\|_1 \le \|f\|_p \|g\|_q
+\]
+dove $p,q \ge 1$ sono detti coniugati di H\"{o}lder per definizione:
+\[
+     \frac{1}{p} + \frac{1}{q} = 1
+\]
+
+con $f \in L^p(\Omega)$ e $g \in L^q(\Omega)$ per caso generale.
+
+In particolare abbiamo dimostrato caso $p=q=2$ con disuguaglianza di Young con parametro,
+questo caso si prende nome di Disuguaglianza di Cauchy-Schwarz in seguente modo:
+\[
+     \|fg\|_1 \le \|f\|_2 \|g\|_2
+\]
+
+\subsection{Disuguaglianza negli spazi di Sobolev}
+
+Abbiamo ottenuto questa disuguaglianza e viene usato poi per dimostrare che ogni successione limitata in $H^1$ ammette
+una sottosuccessione convergente in $L^2$
+
+\[
+    \|(I-S_M)\mathbf{v}\|_2^2 \le M^{-2} \|\nabla \mathbf{v}\|_2^2
+\]
+
+\section{Esempio della convergenza debole ma non forte}
+Come abbiamo visto nell'esercizio E6, siano ${e_n}$ base ortonormale in $\ell^2(\mathbb{Z}^2) \forall y \in H, \lim_{n \to \infty} \langle e_n,y \rangle = 0$, quindi per definizione
+della convergenza debole, $e_n \rightharpoonup 0$.
+Ma subito dopo, abbiamo dimostrato che:
+\[
+       \| e_n - e_m \| =  \sqrt{1^2 + 1^2} = \sqrt{2}  \quad \forall  n,m \ge 1, n \neq m
+\]
+
+Questo dimostra che ${e_n}_n$ non amette una successione convergenti, e che non ha convergenza forte.
+
+\newpage
+\section{La caratterizzazione di $H^1$ in termini di coefficienti Fourier}
+
+Sia $\mathbb{T}^2 = {(\mathbb{R}/2\pi\mathbb{Z})}^2$, e il spazio di Hilbert $H^1(\mathbb{T}^2)$ considerato con la misura
+normalizzata $d\mu = \frac{dx}{{(2\pi)}^2}$ e $\forall v \in L^2({\mathbb{T}}^2)$ siano $\hat{v} := \int_{\mathbb{T}^2} v(x)e^{(-ik \cdot x)} \, d\mu$
+i suoi coefficienti di Fourier indicizzati da $ k=(k_1,k_2) \in \mathbb{Z}^2$, con $|k|^2 = k_1^2 + k_2^2$.
+
+Allora:
+
+1.
+\[ 
+      v \in H^1(\mathbb{T}^2) \iff \sum_{k \in \mathbb{Z}^2}(1+|k|^2)|\hat{v}(k)|^2 < \infty
+\]
+
+2.
+\[
+    \partial_j v \in L^2(\mathbb{T}^2)
+    \widehat{\partial_j v}(k) = ik_j \hat{v}(k) \quad \forall k \in \mathbb{Z}^2
+\]
+
+3.
+\[
+    \|v\|_{H^1(\mathbb{T}^2)}^2 := \|v\|_2^2 + \|\nabla v\|_2^2 = \sum_{k \in \mathbb{Z}^2}(1+|k|^2)|\hat{v}(k)|^2
+\]
+
+\end{document}
